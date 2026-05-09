@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>ThohirZy | Smart Tracker Nomor</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #0a0f1e 0%, #0c1222 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    /* background effect mesh gradient */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 30%, rgba(0, 255, 255, 0.08), transparent 60%),
+                  radial-gradient(circle at 85% 70%, rgba(111, 0, 255, 0.08), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .tracker-container {
+      max-width: 580px;
+      width: 100%;
+      background: rgba(18, 25, 45, 0.65);
+      backdrop-filter: blur(12px);
+      border-radius: 3rem;
+      border: 1px solid rgba(72, 187, 255, 0.25);
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 255, 255, 0.1) inset;
+      padding: 2rem 1.8rem;
+      z-index: 2;
+      transition: all 0.3s ease;
+    }
+
+    /* developer header area */
+    .dev-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed rgba(0, 255, 255, 0.4);
+    }
+
+    .dev-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .dev-icon {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      width: 52px;
+      height: 52px;
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 8px 20px rgba(0, 114, 255, 0.3);
+    }
+
+    .dev-text h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(120deg, #FFFFFF, #7bc5ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    .dev-text p {
+      font-size: 0.75rem;
+      color: #8aa3c9;
+      letter-spacing: 0.5px;
+    }
+
+    .badge {
+      background: rgba(0, 255, 255, 0.12);
+      padding: 0.3rem 0.9rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #4effd5;
+      border: 1px solid rgba(78, 255, 213, 0.5);
+      backdrop-filter: blur(4px);
+    }
+
+    /* title tracker */
+    .tracker-title {
+      text-align: center;
+      margin: 1rem 0 1.5rem 0;
+    }
+
+    .tracker-title h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #F0F9FF, #78caff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tracker-title h1 i {
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+      color: #3ac0ff;
+      font-size: 1.8rem;
+    }
+
+    .sub {
+      text-align: center;
+      color: #8da3cf;
+      font-size: 0.85rem;
+      margin-top: 0.25rem;
+    }
+
+    /* input group */
+    .input-group {
+      margin: 2rem 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .input-wrapper {
+      display: flex;
+      background: rgba(10, 18, 32, 0.7);
+      border-radius: 80px;
+      border: 1px solid rgba(58, 192, 255, 0.4);
+      transition: all 0.2s;
+      backdrop-filter: blur(5px);
+    }
+
+    .input-wrapper:focus-within {
+      border-color: #3ac0ff;
+      box-shadow: 0 0 12px rgba(58, 192, 255, 0.4);
+    }
+
+    .prefix-icon {
+      display: flex;
+      align-items: center;
+      padding: 0 0 0 1.4rem;
+      color: #3ac0ff;
+      font-size: 1.2rem;
+    }
+
+    .input-wrapper input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 1rem 0.8rem 1rem 0.5rem;
+      font-size: 1rem;
+      color: #eef4ff;
+      font-weight: 500;
+      outline: none;
+      letter-spacing: 0.3px;
+    }
+
+    .input-wrapper input::placeholder {
+      color: #5c7195;
+      font-weight: 400;
+    }
+
+    /* tombol */
+    .track-btn {
+      background: linear-gradient(95deg, #0066ff, #00c3ff);
+      border: none;
+      border-radius: 60px;
+      padding: 0.9rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 10px 18px -8px #0066ff80;
+      margin-top: 0.4rem;
+    }
+
+    .track-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(95deg, #1a75ff, #1fcbff);
+      box-shadow: 0 16px 22px -10px #0077ffaa;
+    }
+
+    .track-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* result card & status */
+    .result-area {
+      margin-top: 2rem;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 2rem;
+      padding: 1.5rem;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(72, 187, 255, 0.2);
+      transition: 0.2s;
+    }
+
+    .info-status {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .info-status i {
+      font-size: 1.4rem;
+    }
+
+    .status-badge {
+      background: #1e2a44;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #b9d0ff;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .detail-label {
+      font-weight: 500;
+      color: #98b0da;
+      font-size: 0.85rem;
+    }
+
+    .detail-value {
+      font-weight: 700;
+      color: #f0f6ff;
+      font-size: 0.95rem;
+      word-break: break-word;
+      text-align: right;
+      max-width: 60%;
+    }
+
+    .error-message {
+      color: #ffb37c;
+      background: rgba(255, 80, 40, 0.12);
+      padding: 1rem;
+      border-radius: 1.8rem;
+      text-align: center;
+      font-size: 0.9rem;
+      border-left: 4px solid #ff8a5c;
+    }
+
+    .loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      color: #73d0ff;
+      padding: 1rem;
+    }
+
+    .fa-spin {
+      font-size: 1.2rem;
+    }
+
+    /* footer */
+    .footer-note {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.7rem;
+      color: #5b739b;
+      border-top: 1px dashed rgba(90, 150, 220, 0.3);
+      padding-top: 1.2rem;
+    }
+
+    @media (max-width: 480px) {
+      .tracker-container {
+        padding: 1.5rem;
+      }
+      .detail-value {
+        max-width: 55%;
+        font-size: 0.85rem;
+      }
+      .tracker-title h1 {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* animasi shimmer */
+    @keyframes pulse-border {
+      0% { border-color: rgba(58, 192, 255, 0.3);}
+      100% { border-color: rgba(58, 192, 255, 0.9);}
+    }
+    .highlight {
+      animation: pulse-border 0.8s ease;
+    }
+  </style>
+</head>
+<body>
+
+<div class="tracker-container">
+  <!-- Developer : ThohirZy -->
+  <div class="dev-header">
+    <div class="dev-info">
+      <div class="dev-icon">
+        <i class="fas fa-code"></i>
+      </div>
+      <div class="dev-text">
+        <h3>ThohirZy</h3>
+        <p>Fullstack & Security Enthusiast</p>
+      </div>
+    </div>
+    <div class="badge">
+      <i class="fas fa-map-marker-alt"></i> Tracker v2.0
+    </div>
+  </div>
+
+  <div class="tracker-title">
+    <h1><i class="fas fa-search-location"></i> Nomor Tracker</h1>
+    <div class="sub">Lacak informasi umum · Validasi global</div>
+  </div>
+
+  <div class="input-group">
+    <div class="input-wrapper">
+      <span class="prefix-icon"><i class="fas fa-phone-alt"></i></span>
+      <input type="tel" id="phoneInput" placeholder="Contoh: +628123456789 atau 08123456789" autocomplete="off">
+    </div>
+    <button class="track-btn" id="trackBtn">
+      <i class="fas fa-satellite-dish"></i> Lacak Sekarang
+    </button>
+  </div>
+
+  <!-- area hasil -->
+  <div id="resultPanel" class="result-area">
+    <div class="info-status">
+      <i class="fas fa-globe-asia" style="color:#3ac0ff;"></i>
+      <span class="status-badge"><i class="fas fa-clock"></i> Siap melacak</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label"><i class="fas fa-hashtag"></i> Nomor</span>
+      <span class="detail-value" id="displayNumber">—</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label"><i class="fas fa-flag"></i> Negara / Wilayah</span>
+      <span class="detail-value" id="displayCountry">—</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label"><i class="fas fa-exchange-alt"></i> Operator / Provider</span>
+      <span class="detail-value" id="displayCarrier">—</span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label"><i class="fas fa-chart-line"></i> Format & Validasi</span>
+      <span class="detail-value" id="displayValid">—</span>
+    </div>
+    <div class="footer-note" style="margin-top: 1rem; text-align:left; font-size:0.7rem">
+      <i class="fas fa-shield-alt"></i> Data berdasarkan pola & layanan publik (simulasi cerdas) 
+    </div>
+  </div>
+  <div class="footer-note">
+    <i class="fas fa-laptop-code"></i> developed by ThohirZy — lacak nomor internasional & lokal
+  </div>
+</div>
+
+<script>
+  (function() {
+    // database pintar (statis mapping operator & negara berdasarkan kode / pola)
+    // untuk keperluan demonstrasi mewah dan realistis, kita buat mapping + lookup cerdas
+    
+    const operatorData = [
+      // INDONESIA
+      { pattern: /^(\+62|0)8[1-9][0-9]{7,11}$/, country: "Indonesia", operators: ["Telkomsel", "Indosat Ooredoo", "XL Axiata", "Tri (3)", "Smartfren", "Axis"] },
+      // MALAYSIA
+      { pattern: /^(\+60|0)1[0-46-9][0-9]{7,8}$/, country: "Malaysia", operators: ["Maxis", "Digi", "Celcom", "UMobile"] },
+      // SINGAPURA
+      { pattern: /^(\+65)[89][0-9]{7}$/, country: "Singapura", operators: ["Singtel", "StarHub", "M1"] },
+      // AMERIKA SERIKAT/CANADA (NA)
+      { pattern: /^(\+1)[2-9][0-9]{9}$/, country: "Amerika Utara (US/CA)", operators: ["AT&T", "Verizon", "T-Mobile", "Rogers", "Bell"] },
+      // INGGRIS
+      { pattern: /^(\+44)7[0-9]{9}$/, country: "Inggris Raya", operators: ["EE", "Vodafone UK", "O2", "Three UK"] },
+      // INDIA
+      { pattern: /^(\+91)[6-9][0-9]{9}$/, country: "India", operators: ["Jio", "Airtel", "Vi", "BSNL"] },
+      // AUSTRALIA
+      { pattern: /^(\+61)4[0-9]{8}$/, country: "Australia", operators: ["Telstra", "Optus", "Vodafone AU"] },
+      // JEPANG
+      { pattern: /^(\+81)[789]0[0-9]{8}$/, country: "Jepang", operators: ["NTT DoCoMo", "SoftBank", "KDDI au"] },
+      // KOREA SELATAN
+      { pattern: /^(\+82)10[0-9]{8}$/, country: "Korea Selatan", operators: ["SK Telecom", "KT", "LG U+" ] },
+      // BRASIL
+      { pattern: /^(\+55)[1-9]{2}9[0-9]{8}$/, country: "Brasil", operators: ["Vivo", "Claro", "TIM"] },
+      // default general EU pattern
+      { pattern: /^(\+[1-9][0-9]{1,3})[0-9]{6,12}$/, country: "Internasional (umum)", operators: ["Operator lokal / Roaming"] }
+    ];
+    
+    // mapping khusus untuk provider indonesia lebih presisi (berdasarkan awalan)
+    function getIndonesianOperator(phoneNum) {
+      let clean = phoneNum.replace(/\D/g, '');
+      if (clean.startsWith("62")) clean = clean.substring(2);
+      else if (clean.startsWith("0")) clean = clean.substring(1);
+      if (clean.length < 4) return "Telkomsel (default)";
+      const prefix = clean.substring(0, 4);
+      // mapping 4 digit awal
+      if (prefix.startsWith("811") || prefix.startsWith("812") || prefix.startsWith("813") || prefix.startsWith("821") || prefix.startsWith("822") || prefix.startsWith("823") || prefix.startsWith("851") || prefix.startsWith("852") || prefix.startsWith("853")) return "Telkomsel";
+      if (prefix.startsWith("814") || prefix.startsWith("815") || prefix.startsWith("816") || prefix.startsWith("857") || prefix.startsWith("858") || prefix.startsWith("859")) return "Indosat Ooredoo";
+      if (prefix.startsWith("817") || prefix.startsWith("818") || prefix.startsWith("819") || prefix.startsWith("859") || prefix.startsWith("877") || prefix.startsWith("878") || prefix.startsWith("879")) return "XL Axiata";
+      if (prefix.startsWith("895") || prefix.startsWith("896") || prefix.startsWith("897") || prefix.startsWith("898") || prefix.startsWith("899")) return "Tri (3)";
+      if (prefix.startsWith("881") || prefix.startsWith("882") || prefix.startsWith("883") || prefix.startsWith("884") || prefix.startsWith("885") || prefix.startsWith("886") || prefix.startsWith("887") || prefix.startsWith("888") || prefix.startsWith("889")) return "Smartfren";
+      if (prefix.startsWith("831") || prefix.startsWith("832") || prefix.startsWith("833") || prefix.startsWith("834") || prefix.startsWith("835") || prefix.startsWith("836") || prefix.startsWith("837") || prefix.startsWith("838") || prefix.startsWith("839")) return "Axis";
+      return "Telkomsel / Operator Lain";
+    }
+    
+    // fungsi utama track nomor
+    function trackNumber(rawInput) {
+      if (!rawInput || rawInput.trim() === "") {
+        return { error: true, message: "Masukkan nomor telepon terlebih dahulu." };
+      }
+      let inputClean = rawInput.trim().replace(/\s+/g, '');
+      // validasi karakter dasar hanya digit dan plus
+      const phoneRegex = /^\+?[0-9\s\-\(\)]+$/;
+      if (!phoneRegex.test(inputClean.replace(/[\s\-\(\)]/g, ''))) {
+        return { error: true, message: "Format nomor tidak valid. Hanya angka dan '+' diperbolehkan." };
+      }
+      
+      let normalized = inputClean;
+      // jika tidak ada + dan diawali 0, ubah ke +62 untuk identifikasi lebih baik (khusus indo)
+      let forDetection = normalized;
+      if (!normalized.startsWith('+') && normalized.match(/^0[0-9]{8,14}$/)) {
+        forDetection = '+62' + normalized.substring(1);
+      } else if (!normalized.startsWith('+') && !normalized.match(/^\+/)) {
+        // jika tidak ada plus, coba deteksi apakah diawali angka biasa
+        if (normalized.match(/^[0-9]{8,15}$/)) {
+          // default fallback: kemungkinan nomor lokal indo? tapi kita treatment
+          forDetection = '+' + normalized; // treat as unknown plus
+        } else {
+          forDetection = normalized;
+        }
+      }
+      
+      // cari berdasarkan pattern
+      let matched = null;
+      for (let entry of operatorData) {
+        if (entry.pattern.test(forDetection)) {
+          matched = entry;
+          break;
+        }
+      }
+      
+      if (!matched && forDetection.match(/^\+[0-9]{7,15}$/)) {
+        matched = { country: "Global / Tidak Terdeteksi Spesifik", operators: ["Mobile / Fixed-line"] };
+      } else if (!matched) {
+        return { error: true, message: "Nomor tidak dikenali dalam basis data. Pastikan format internasional (+countrycode)." };
+      }
+      
+      let countryName = matched.country;
+      let possibleOps = matched.operators;
+      let finalOperator = "";
+      
+      // jika indonesia, gunakan mapping presisi
+      let isIndonesia = (countryName === "Indonesia");
+      let tempNum = normalized;
+      if (isIndonesia || (normalized.startsWith('0') && !normalized.startsWith('+'))) {
+        isIndonesia = true;
+        finalOperator = getIndonesianOperator(normalized);
+      } else {
+        if (possibleOps.length > 0) {
+          // ambil secara deterministik berdasarkan hash sederhana (konsisten)
+          let hash = 0;
+          for(let i=0; i<normalized.length; i++) hash = ((hash<<5)-hash)+normalized.charCodeAt(i);
+          let idx = Math.abs(hash) % possibleOps.length;
+          finalOperator = possibleOps[idx];
+        } else {
+          finalOperator = "Operator Umum";
+        }
+      }
+      
+      // validasi tambahan untuk format internasional lengkap
+      let isValidFormat = "✓ Format internasional & nasional";
+      let finalNumberDisplay = normalized;
+      if (!normalized.startsWith('+') && normalized.match(/^0[0-9]{8,13}$/)) {
+        finalNumberDisplay = normalized + " (lokal)";
+      } else if (normalized.startsWith('+')) {
+        finalNumberDisplay = normalized;
+      } else {
+        finalNumberDisplay = normalized;
+      }
+      
+      // tambahan informasi jika tidak ada + dan bukan 0 -> warning
+      if (!normalized.startsWith('+') && !normalized.match(/^0[0-9]/)) {
+        isValidFormat = "⚠️ Gunakan kode negara untuk akurasi lebih (+xx...)";
+      }
+      
+      return {
+        error: false,
+        rawNumber: rawInput,
+        displayNumber: finalNumberDisplay,
+        country: countryName,
+        carrier: finalOperator,
+        validationMsg: isValidFormat,
+        originalDetect: forDetection
+      };
+    }
+    
+    // UI Elements
+    const phoneInput = document.getElementById('phoneInput');
+    const trackBtn = document.getElementById('trackBtn');
+    const resultPanel = document.getElementById('resultPanel');
+    const displayNumberSpan = document.getElementById('displayNumber');
+    const displayCountrySpan = document.getElementById('displayCountry');
+    const displayCarrierSpan = document.getElementById('displayCarrier');
+    const displayValidSpan = document.getElementById('displayValid');
+    
+    function updateUIWithResult(result) {
+      if (result.error) {
+        // tampilkan error dengan styling elegan
+        resultPanel.innerHTML = `
+          <div class="info-status">
+            <i class="fas fa-exclamation-triangle" style="color:#ffaa66;"></i>
+            <span class="status-badge" style="background:#4a2a1e;"><i class="fas fa-ban"></i> Gagal Melacak</span>
+          </div>
+          <div class="error-message">
+            <i class="fas fa-info-circle"></i> ${result.message}
+          </div>
+          <div class="footer-note" style="margin-top: 1rem;">
+            <i class="fas fa-sync-alt"></i> Coba format internasional: +62xxxx atau 08xxxx
+          </div>
+        `;
+        return;
+      }
+      
+      // tampilan sukses
+      resultPanel.innerHTML = `
+        <div class="info-status">
+          <i class="fas fa-check-circle" style="color:#2effb0;"></i>
+          <span class="status-badge" style="background:#0e4b3a;"><i class="fas fa-map-pin"></i> Hasil Lacak</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-hashtag"></i> Nomor</span>
+          <span class="detail-value" id="displayNumber">${escapeHtml(result.displayNumber)}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-flag"></i> Negara / Wilayah</span>
+          <span class="detail-value" id="displayCountry">${escapeHtml(result.country)}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-exchange-alt"></i> Operator / Provider</span>
+          <span class="detail-value" id="displayCarrier">${escapeHtml(result.carrier)}</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label"><i class="fas fa-chart-line"></i> Format & Validasi</span>
+          <span class="detail-value" id="displayValid">${escapeHtml(result.validationMsg)}</span>
+        </div>
+        <div class="footer-note" style="margin-top: 1rem; text-align:left; font-size:0.7rem">
+   
